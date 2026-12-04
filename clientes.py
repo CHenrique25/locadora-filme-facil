@@ -88,7 +88,12 @@ def excluir_cliente():
     if not cliente:
         print("Cliente não encontrado.")
         return
-    
+    # [PARTE 4] Regra de negócio: não excluir cliente com locação ativa
+    import locacoes  # importação tardia evita dependência circular
+    if locacoes.cliente_tem_locacao_ativa(cliente["id"]):
+        print("Não é possível excluir: o cliente possui filme(s) alugado(s).")
+        return
+    # [FIM PARTE 4]
     if utils.confirmar(f"Confirma a exclusão de {cliente['nome']}?"):
         clientes.remove(cliente)
         print("Cliente excluído com sucesso!")
