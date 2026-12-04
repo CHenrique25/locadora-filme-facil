@@ -2,6 +2,7 @@
 import utils
 import clientes
 import filmes
+import locacoes
 
 
 def exibir_menu_principal():
@@ -24,7 +25,11 @@ def main():
             clientes.menu_clientes()
         elif opcao == "2":
             filmes.menu_filmes()
-        elif opcao in ("3", "4", "5"):
+        elif opcao == "3":
+            locacoes.menu_alugar()
+        elif opcao == "4":
+            locacoes.menu_devolver()
+        elif opcao == "5":
             print("Funcionalidade em desenvolvimento...")
         elif opcao == "0":
             print("\nObrigado por usar o Locadora Filme Fácil. Até logo!")
