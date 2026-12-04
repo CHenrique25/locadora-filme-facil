@@ -1,5 +1,6 @@
 """Ponto de entrada do sistema Locadora Filme Fácil."""
 import utils
+import clientes
 
 
 def exibir_menu_principal():
@@ -18,7 +19,9 @@ def main():
     while True:
         exibir_menu_principal()
         opcao = input("Digite a opção desejada: ").strip()
-        if opcao in ("1", "2", "3", "4", "5"):
+        if opcao == "1":
+            clientes.menu_clientes()
+        elif opcao in ("2", "3", "4", "5"):
             print("Funcionalidade em desenvolvimento...")
         elif opcao == "0":
             print("\nObrigado por usar o Locadora Filme Fácil. Até logo!")
