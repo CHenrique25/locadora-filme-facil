@@ -87,7 +87,11 @@ def excluir_filme():
     if not filme:
         print("Filme não encontrado.")
         return
-    
+    # [PARTE 4] Regra de negócio: não excluir filme com cópia alugada
+    if filme["copias_disponiveis"] < filme["copias_total"]:
+        print("Não é possível excluir: há cópias deste filme alugadas.")
+        return
+    # [FIM PARTE 4]
     if utils.confirmar(f"Confirma a exclusão de '{filme['titulo']}'?"):
         filmes.remove(filme)
         print("Filme excluído com sucesso!")
